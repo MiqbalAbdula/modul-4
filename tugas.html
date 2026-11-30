@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Alumni</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f1f5f9;
+            color: #333;
+        }
+
+        header {
+            background-color: #2563eb;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 30px auto;
+            padding: 20px;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        #cari {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 25px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        .daftar {
+            display: grid;
+            grid-template-columns:
+                repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .alumni {
+            background-color: white;
+            padding: 25px;
+            text-align: center;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        /* Efek hover */
+        .alumni:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 18px rgba(37, 99, 235, 0.2);
+        }
+
+        .foto {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background-color: #dbeafe;
+            color: #2563eb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            font-weight: bold;
+        }
+
+        .alumni h3 {
+            color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .alumni p {
+            font-size: 14px;
+            margin: 8px 0;
+        }
+
+        #pesan {
+            text-align: center;
+            margin-top: 20px;
+            color: #666;
+        }
+
+        footer {
+            background-color: #1e293b;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>WEB ALUMNI</h1>
+        <p>Informasi dan Profil Alumni</p>
+    </header>
+
+    <div class="container">
+
+        <h2>Daftar Alumni</h2>
+
+        <input
+            type="text"
+            id="cari"
+            placeholder="Cari nama atau jurusan alumni..."
+        >
+
+        <div class="daftar" id="daftarAlumni">
+
+            <div class="alumni">
+                <div class="foto">A</div>
+                <h3>Andi Saputra</h3>
+                <p>Jurusan: Sistem Informasi</p>
+                <p>Tahun Lulus: 2023</p>
+                <p>Status: Bekerja</p>
+            </div>
+
+            <div class="alumni">
+                <div class="foto">B</div>
+                <h3>Budi Santoso</h3>
+                <p>Jurusan: Teknik Informatika</p>
+                <p>Tahun Lulus: 2022</p>
+                <p>Status: Wirausaha</p>
+            </div>
+
+            <div class="alumni">
+                <div class="foto">C</div>
+                <h3>Citra Lestari</h3>
+                <p>Jurusan: Sistem Informasi</p>
+                <p>Tahun Lulus: 2024</p>
+                <p>Status: Bekerja</p>
+            </div>
+
+            <div class="alumni">
+                <div class="foto">D</div>
+                <h3>Deni Pratama</h3>
+                <p>Jurusan: Manajemen Informatika</p>
+                <p>Tahun Lulus: 2023</p>
+                <p>Status: Melanjutkan Studi</p>
+            </div>
+
+        </div>
+
+        <p id="pesan"></p>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Web Alumni</p>
+    </footer>
+
+    <script>
+        const inputCari = document.getElementById("cari");
+        const daftarAlumni = document.getElementById("daftarAlumni");
+        const pesan = document.getElementById("pesan");
+
+        inputCari.addEventListener("input", function () {
+
+            const kataKunci = inputCari.value.toLowerCase().trim();
+
+            const alumni = daftarAlumni.querySelectorAll(".alumni");
+
+            let jumlah = 0;
+
+            alumni.forEach(function (data) {
+
+                const informasi = data.textContent.toLowerCase();
+
+                if (informasi.includes(kataKunci)) {
+                    data.style.display = "";
+                    jumlah++;
+                } else {
+                    data.style.display = "none";
+                }
+
+            });
+
+            if (kataKunci === "") {
+                pesan.textContent = "";
+            } else if (jumlah === 0) {
+                pesan.textContent = "Alumni tidak ditemukan.";
+            } else {
+                pesan.textContent =
+                    "Jumlah alumni ditemukan: " + jumlah;
+            }
+
+        });
+    </script>
+
+</body>
+</html>
